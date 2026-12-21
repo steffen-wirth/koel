@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 import { createHarness } from '@/__tests__/TestHarness'
-import { dbToGain } from './audioService'
+import { audioService, dbToGain } from './audioService'
 
 describe('audioService', () => {
   createHarness()
@@ -20,6 +20,18 @@ describe('audioService', () => {
 
     it('handles -Infinity as 0 gain', () => {
       expect(dbToGain(-Infinity)).toBe(0)
+    })
+  })
+
+  describe('changeFilterGain', () => {
+    it('passes dB through, as BiquadFilterNode.gain is already in dB', () => {
+      const node = { gain: { value: NaN } } as BiquadFilterNode
+
+      audioService.changeFilterGain(node, 0)
+      expect(node.gain.value).toBe(0)
+
+      audioService.changeFilterGain(node, -6)
+      expect(node.gain.value).toBe(-6)
     })
   })
 })
