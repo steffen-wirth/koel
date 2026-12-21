@@ -4,6 +4,7 @@
       <FooterQueueIcon />
 
       <FooterBtn
+        v-if="!bitPerfect"
         class="visualizer-btn hidden md:block!"
         data-testid="toggle-visualizer-btn"
         title="Toggle visualizer"
@@ -41,7 +42,7 @@ import { faBolt, faCompress, faExpand } from '@fortawesome/free-solid-svg-icons'
 import { AudioLinesIcon } from 'lucide-vue-next'
 import { computed, onMounted, ref } from 'vue'
 import { eventBus } from '@/utils/eventBus'
-import { isFullscreenSupported, isAudioContextSupported as useEqualizer } from '@/utils/supports'
+import { isAudioContextSupported as useEqualizer, isBitPerfectEnabled, isFullscreenSupported } from '@/utils/supports'
 import { defineAsyncComponent } from '@/utils/helpers'
 import { useRouter } from '@/composables/useRouter'
 import { useModal } from '@/composables/useModal'
@@ -53,6 +54,7 @@ import FooterQueueIcon from '@/components/layout/app-footer/FooterQueueButton.vu
 const Equalizer = defineAsyncComponent(() => import('@/components/ui/equalizer/Equalizer.vue'))
 const { openModal } = useModal()
 
+const bitPerfect = isBitPerfectEnabled()
 const isFullscreen = ref(false)
 const fullscreenButtonTitle = computed(() => (isFullscreen.value ? 'Exit fullscreen mode' : 'Enter fullscreen mode'))
 

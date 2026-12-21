@@ -66,6 +66,20 @@
         <CheckBox v-model="preferences.show_album_art_overlay" name="show_album_art_overlay" />
       </label>
     </FormRow>
+    <FormRow v-if="isBitPerfectAvailable">
+      <label class="pref-row">
+        <span
+          >Bit-perfect playback on this device: bypass equalizer and visualizer (reloads the page). Set the volume to
+          maximum and turn crossfade off.</span
+        >
+        <CheckBox
+          :model-value="bitPerfect"
+          name="bit_perfect"
+          data-testid="bit-perfect"
+          @update:model-value="value => setBitPerfect(Boolean(value))"
+        />
+      </label>
+    </FormRow>
     <FormRow>
       <div class="pref-row">
         <span class="flex-1">
@@ -104,11 +118,13 @@ import { commonStore } from '@/stores/commonStore'
 import { preferenceStore as preferences } from '@/stores/preferenceStore'
 import { useKoelPlus } from '@/composables/useKoelPlus'
 import { usePolicies } from '@/composables/usePolicies'
+import { isBitPerfectAvailable, isBitPerfectEnabled, setBitPerfect } from '@/utils/supports'
 
 import CheckBox from '@/components/ui/form/CheckBox.vue'
 import FormRow from '@/components/ui/form/FormRow.vue'
 
 const onMobile = isMobile.any
+const bitPerfect = isBitPerfectEnabled()
 const { isPlus } = useKoelPlus()
 const { currentUserCan } = usePolicies()
 const canUpload = currentUserCan.uploadSongs()

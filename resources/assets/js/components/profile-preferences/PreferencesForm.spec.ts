@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/vue'
-import { describe, expect, it } from 'vite-plus/test'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { createHarness } from '@/__tests__/TestHarness'
 import { commonStore } from '@/stores/commonStore'
 import { preferenceStore as preferences } from '@/stores/preferenceStore'
@@ -18,6 +18,19 @@ describe('preferencesForm', () => {
     commonStore.state.supports_transcoding = false
     h.render(Component)
     expect(screen.queryByTestId('transcode_on_mobile')).toBeNull()
+  })
+
+  it('stores the bit-perfect setting and reloads', async () => {
+    const reload = vi.fn()
+    vi.stubGlobal('location', { reload })
+    h.render(Component)
+
+    await h.user.click(screen.getByTestId('bit-perfect'))
+    expect(localStorage.getItem('bit-perfect')).toBe('true')
+    expect(reload).toHaveBeenCalled()
+
+    localStorage.removeItem('bit-perfect')
+    vi.unstubAllGlobals()
   })
 
   it('shows crossfade controls', () => {
