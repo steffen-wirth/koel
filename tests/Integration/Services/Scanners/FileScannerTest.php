@@ -122,6 +122,24 @@ class FileScannerTest extends TestCase
     }
 
     #[Test]
+    public function getSampleRateAndBitDepthOfLosslessFiles(): void
+    {
+        $info = $this->scanner->scan(test_path('songs/full-vorbis-comments.flac'));
+
+        self::assertSame(44_100, $info->sampleRate);
+        self::assertSame(24, $info->bitsPerSample);
+    }
+
+    #[Test]
+    public function lossyFilesHaveNoBitDepth(): void
+    {
+        $info = $this->scanner->scan(test_path('songs/full.mp3'));
+
+        self::assertNotNull($info->sampleRate);
+        self::assertNull($info->bitsPerSample);
+    }
+
+    #[Test]
     public function songWithoutTitleHasFileNameAsTitle(): void
     {
         self::assertSame('blank', $this->scanner->scan(test_path('songs/blank.mp3'))->title);

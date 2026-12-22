@@ -38,6 +38,8 @@ class ScanInformation implements Arrayable
         public ?int $fileCreatedAt = null,
         public ?int $bpm = null,
         public ?string $musicalKey = null,
+        public ?int $sampleRate = null,
+        public ?int $bitsPerSample = null,
     ) {}
 
     public static function fromGetId3Info(array $info, string $path): self
@@ -99,6 +101,11 @@ class ScanInformation implements Arrayable
             fileCreatedAt: get_file_creation_time($path),
             bpm: (int) round((float) self::getTag($tags, ['bpm', 'beats_per_minute'])) ?: null,
             musicalKey: self::readKey($tags),
+            sampleRate: (int) Arr::get($info, 'audio.sample_rate') ?: null,
+            // A bit depth is only meaningful for lossless files.
+            bitsPerSample: Arr::get($info, 'audio.lossless')
+                ? ((int) Arr::get($info, 'audio.bits_per_sample') ?: null)
+                : null,
         );
     }
 
@@ -126,6 +133,8 @@ class ScanInformation implements Arrayable
         ?int $fileCreatedAt = null,
         ?int $bpm = null,
         ?string $musicalKey = null,
+        ?int $sampleRate = null,
+        ?int $bitsPerSample = null,
     ): self {
         return new self(
             title: $title,
@@ -151,6 +160,8 @@ class ScanInformation implements Arrayable
             fileCreatedAt: $fileCreatedAt,
             bpm: $bpm,
             musicalKey: $musicalKey,
+            sampleRate: $sampleRate,
+            bitsPerSample: $bitsPerSample,
         );
     }
 
@@ -201,6 +212,8 @@ class ScanInformation implements Arrayable
             'file_size' => $this->fileSize,
             'bpm' => $this->bpm,
             'musical_key' => $this->musicalKey,
+            'sample_rate' => $this->sampleRate,
+            'bits_per_sample' => $this->bitsPerSample,
             'file_created_at' => $this->fileCreatedAt,
         ];
     }

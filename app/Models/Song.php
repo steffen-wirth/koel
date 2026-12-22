@@ -67,6 +67,8 @@ use PhanAn\Poddle\Values\EpisodeMetadata;
  * @property ?int $bpm Beats per minute, detected by the audio analysis or read from the file
  * @property ?string $musical_key The key, e.g. "C", "F#m"
  * @property ?int $file_size The size in bytes of the song file, if available.
+ * @property ?int $sample_rate In Hz
+ * @property ?int $bits_per_sample Only set for lossless files
  * @property string $id
  * @property string $lyrics
  * @property string $path
@@ -121,6 +123,8 @@ class Song extends Model implements AuditableContract, Favoriteable, Embeddable,
             'disc' => 'int',
             'year' => 'int',
             'bpm' => 'int',
+            'sample_rate' => 'int',
+            'bits_per_sample' => 'int',
             'is_public' => 'boolean',
             'storage' => SongStorageCast::class,
             'episode_metadata' => EpisodeMetadataCast::class,

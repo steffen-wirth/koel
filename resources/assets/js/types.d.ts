@@ -233,6 +233,9 @@ interface Song extends BasePlayable {
   credits?: SongCredit[]
   file_created_at?: string | null
   file_size?: number | null
+  mime_type?: string | null
+  sample_rate?: number | null
+  bits_per_sample?: number | null
   basename?: string
   deleted?: boolean
   collaboration?: {

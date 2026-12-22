@@ -19,6 +19,9 @@
       <a :href="artistOrPodcastUri" class="artist overflow-hidden whitespace-nowrap block text-[0.9rem]">
         <MarqueeText :text="artistOrPodcastName" />
       </a>
+      <span v-if="audioProperties" class="audio-properties block text-xs text-k-fg-50" data-testid="audio-properties">
+        {{ audioProperties }}
+      </span>
     </div>
   </div>
 </template>
@@ -27,6 +30,7 @@
 import isMobile from 'ismobilejs'
 import type { Ref } from 'vue'
 import { computed, ref } from 'vue'
+import { formatAudioProperties } from '@/utils/formatAudioProperties'
 import { getPlayableProp, requireInjection, use } from '@/utils/helpers'
 import { isSong } from '@/utils/typeGuards'
 import { CurrentStreamableKey } from '@/config/symbols'
@@ -59,6 +63,10 @@ const artistOrPodcastUri = computed(() => {
 
 const artistOrPodcastName = computed(() =>
   playable.value ? getPlayableProp(playable.value, 'artist_name', 'podcast_title') : '',
+)
+
+const audioProperties = computed(() =>
+  playable.value && isSong(playable.value) ? formatAudioProperties(playable.value) : '',
 )
 
 const coverBackgroundImage = computed(() => `url(${cover.value ?? defaultCover})`)

@@ -166,6 +166,9 @@ class SongResource extends JsonResource
             $data += [
                 'owner_id' => $this->unless($embedding, $this->song->owner->public_id),
                 'file_size' => $this->unless($embedding, $this->song->file_size),
+                'mime_type' => $this->unless($embedding, $this->song->mime_type),
+                'sample_rate' => $this->unless($embedding, $this->song->sample_rate),
+                'bits_per_sample' => $this->unless($embedding, $this->song->bits_per_sample),
                 'is_external' => $this->unless($embedding, fn () => $isPlus && !$this->song->ownedBy($user)),
             ];
         }
